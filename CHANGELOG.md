@@ -7,6 +7,10 @@ is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
 
 ## [Unreleased]
 
+### Added
+
+`aumrie mqtt --remove` and the repeatable `--remove-item NAME` clear retained Home Assistant discovery configs with empty payloads, so a renamed or retired node stops leaving stale entities behind. Whole node removal also clears the retained status and inventory topics.
+
 ## [0.1.0.dev2] - 2026-12-24
 
 A third development snapshot, adding MQTT and Home Assistant output. It is
