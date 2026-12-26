@@ -16,7 +16,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK="$(mktemp -d)"
 AUMRIE="${AUMRIE:-aumrie}"
-HA_IMAGE="${HA_IMAGE:-ghcr.io/home-assistant/home-assistant:2026.12.3@sha256:fa89cf0a1caacab0c02f26cd0c5dbba9eb9a5b6b7a1a54bb2ed0a1a0b2ca2c1c}"
+HA_IMAGE="${HA_IMAGE:-ghcr.io/home-assistant/home-assistant:2026.12.3@sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae}"
 MQTT_IMAGE="${MQTT_IMAGE:-eclipse-mosquitto:2.1.4@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4}"
 HA_PORT="${HA_PORT:-18123}"
 MQTT_PORT="${MQTT_PORT:-1883}"
