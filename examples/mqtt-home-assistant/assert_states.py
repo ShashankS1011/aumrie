@@ -33,9 +33,7 @@ def check_states(states: list[dict[str, object]], expected: Expected) -> list[st
         return []
 
     errors: list[str] = []
-    unavailable = [
-        str(state["entity_id"]) for state in aumrie if state.get("state") == "unavailable"
-    ]
+    unavailable = [str(state["entity_id"]) for state in aumrie if state.get("state") == "unavailable"]
     if unavailable:
         errors.append(f"entities are unavailable: {', '.join(unavailable)}")
 
