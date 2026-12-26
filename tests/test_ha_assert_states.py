@@ -8,12 +8,7 @@ from typing import Any, cast
 
 
 def load_assert_states() -> ModuleType:
-    path = (
-        Path(__file__).parents[1]
-        / "examples"
-        / "mqtt-home-assistant"
-        / "assert_states.py"
-    )
+    path = Path(__file__).parents[1] / "examples" / "mqtt-home-assistant" / "assert_states.py"
     spec = importlib.util.spec_from_file_location("assert_states", path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -51,9 +46,7 @@ def test_available_states_pass() -> None:
 
 def test_available_states_require_the_last_door_event() -> None:
     errors = assert_states.check_states(make_states(event_type="put"), "available")
-    assert errors == [
-        "event.aumrie_kitchen_door_interaction event_type is 'put', expected 'take'"
-    ]
+    assert errors == ["event.aumrie_kitchen_door_interaction event_type is 'put', expected 'take'"]
 
 
 def test_unavailable_states_pass() -> None:
@@ -70,6 +63,4 @@ def test_unavailable_states_reject_stale_values() -> None:
 
 
 def test_missing_entities_fail() -> None:
-    assert assert_states.check_states([], "available") == [
-        "no aumrie entities were discovered"
-    ]
+    assert assert_states.check_states([], "available") == ["no aumrie entities were discovered"]
