@@ -7,6 +7,13 @@ is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
 
 ## [Unreleased]
 
+### Added
+
+- A Home Assistant MQTT check in CI, run weekly, on demand, and on relevant
+  pull requests against pinned Home Assistant and Mosquitto images. It asserts
+  that the door event arrives and that entities become unavailable when the
+  publisher stops (#49).
+
 ## [0.1.0.dev2] - 2026-12-24
 
 A third development snapshot, adding MQTT and Home Assistant output. It is
