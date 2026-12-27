@@ -138,5 +138,9 @@ per-item announcements and the log follower with a recording fake client (no
 broker). The `mqtt` CI job also starts Eclipse Mosquitto and runs `aumrie mqtt`
 against it, checking what a subscriber receives, and that a client connecting
 afterwards (as Home Assistant does after a restart) still gets the retained
-discovery and inventory. Home Assistant itself is not run in CI; the receipt
-above is the check against it.
+discovery and inventory. A separate Home Assistant job runs the example
+above each week, on demand, and on pull requests that touch the MQTT
+publisher or the example. Its Home Assistant and Mosquitto images are pinned
+by tag and digest, and the script fails unless the door event arrives while
+the publisher runs and every aumrie entity becomes unavailable after the
+publisher stops.
