@@ -1,0 +1,49 @@
+name: Home Assistant MQTT
+
+on:
+  schedule:
+    # Weekly, because the pinned Home Assistant image is large.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/home-assistant.yml"
+      - "aumrie/mqtt.py"
+      - "examples/mqtt-home-assistant/**"
+      - "tests/fixtures/events.jsonl"
+      - "tests/test_ha_assert_states.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: home-assistant-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  home-assistant:
+    name: Home Assistant MQTT discovery
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          activate-environment: true
+      - name: Install aumrie with MQTT support
+        run: uv pip install -e ".[mqtt]"
+      - name: Check discovery against pinned Home Assistant
+        env:
+          AUMRIE: ${{ github.workspace }}/.venv/bin/aumrie
+        run: bash examples/mqtt-home-assistant/run.sh
+      - name: Show container logs on failure
+        if: failure()
+        run: |
+          docker logs aumrie-ha || true
+          docker logs aumrie-mqtt || true
+      - name: Clean up containers
+        if: always()
+        run: |
+          docker rm -f aumrie-ha aumrie-mqtt || true
+          docker network rm aumrie-net || true
